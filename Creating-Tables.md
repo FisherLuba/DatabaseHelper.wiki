@@ -62,5 +62,11 @@ const val USER_ID_COL = UUID.createColumn(USER_TABLE_NAME, "id", constraints = a
 const val USER_NAME_COL = varchar(50).createColumn(USER_TABLE_NAME, "name", constraints = arrayOf(NOT_NULL))
 const val USER_EMAIL_COL = varchar(100).createColumn(USER_TABLE_NAME, "email", constraints = arrayOf(NOT_NULL))
 const val USER_BALANCE_COL = INT.createColumn(USER_TABLE_NAME, "balance")
+
+const val USER_TABLE = Table<User>(
+    USER_TABLE_NAME,
+    listOf(USER_ID_COL, USER_NAME_COL, USER_EMAIL_COL, USER_BALANCE_COL),
+    ifNotExists = true
+)
 ```
 Note that I am directly importing many of the objects to make the example cleaner, but you may do whatever you think is best.
